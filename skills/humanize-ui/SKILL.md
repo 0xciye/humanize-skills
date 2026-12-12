@@ -1,7 +1,9 @@
 ---
 name: humanize-ui
 description: Build or audit app and web UI so it does not look AI-generated - no default blue-purple gradients, glass/glow everywhere, template landing layouts, fake stats, fake testimonials, dead buttons, emoji decoration; real states, contrast, keyboard use, mobile layout and performance basics. Distilled from anti-slop, frontend-design, impeccable, Web Interface Guidelines and review-animations. Triggers - /humanize-ui, AI slop UI, giao diện như AI làm, sửa UI, audit UI, landing page, dashboard.
-argument-hint: "[audit] [what to build, or path to audit]"
+compatibility: Any agent that reads SKILL.md. Bundled checkers need Python 3; no other dependency.
+metadata:
+  argument-hint: "[audit] [what to build, or path to audit]"
 ---
 
 # /humanize-ui
@@ -11,7 +13,9 @@ defaults. This is a filter, not a style guide: it prescribes no colors, fonts or
 **technique without purpose** and fabricated content, and it requires the result to be alive,
 not sterile.
 
-Request: $ARGUMENTS
+Invoked as `/humanize-ui` where the agent supports skill commands, otherwise by name ("use the humanize-ui skill").
+The request is the text the user gave with the command or message (what to build, or `audit` and a path); agents that substitute
+`$ARGUMENTS` pass it as: $ARGUMENTS
 
 Distilled mainly from anti-slop by Miqdad Badjuber (MIT, `LICENSE-anti-slop`); rule numbers
 R-01…R-40 and C-1…C-5 match it. Process, calibration, forms and motion come from other skills
@@ -25,8 +29,8 @@ listed in `NOTICE.md`.
   rule, `file:line`, one-line reason). Priority: Hard Gate = HIGH, Purpose-Gate = MEDIUM,
   Quality Lock = LOW. **STOP.** Fix only the numbers the user approves, then write a follow-up report.
 
-Code inside the UI (handlers, components, CSS comments) also follows `../humanize/references/code-style.md`
-when the `humanize` skill is installed. Names fixed by the framework (React hooks `useX`,
+Code inside the UI (handlers, components, CSS comments) also follows the `humanize` skill's code
+style when that skill is installed; this skill works without it. Names fixed by the framework (React hooks `useX`,
 lifecycle methods, event props) are never renamed.
 
 ## 1. Direction before layout (R-37)
@@ -104,8 +108,11 @@ Patterns with the Tell/Fix for each (landing, app and dashboard, mobile, motion,
 
 ## 5. Script
 
+Scripts live in this skill's folder: run them as `python3 <skill-dir>/scripts/<name>.py` (`python` on
+Windows), where `<skill-dir>` is the folder holding this SKILL.md.
+
 ```bash
-python scripts/check_ui.py <path...> [--min LOW|MEDIUM|HIGH]
+python3 scripts/check_ui.py <path...> [--min LOW|MEDIUM|HIGH]
 ```
 
 Scans `.html .htm .css .scss .jsx .tsx .vue .svelte` for mechanical tells (em dash, emoji, generic

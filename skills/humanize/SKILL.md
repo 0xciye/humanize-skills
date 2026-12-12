@@ -1,16 +1,21 @@
 ---
 name: humanize
 description: Write new code or a new company/project report (.docx/.pdf) from scratch so it reads as written by the user. Code - PascalCase function names, short lowercase comments, minimal ponytail-style code. Reports - Times New Roman, black text only, no colors, administrative-style layout. Use /humanize-audit instead to audit and fix an existing codebase or report. Triggers - /humanize, humanize, write like me, viết như người, báo cáo công ty, báo cáo project.
-argument-hint: "[what to write]"
+compatibility: Any agent that reads SKILL.md. Bundled checkers need Python 3; C/C++ name checks need clang.
+metadata:
+  argument-hint: "[what to write]"
 ---
 
 # /humanize
 
 Write new code or a new report that reads as written by the user, in the right style from the
 first line. To audit and fix existing code or reports, use `/humanize-audit`;
-for app or web UI (layout, color, components, UI copy), use `/humanize-ui`.
+for app or web UI (layout, color, components, UI copy), use `/humanize-ui` (separate skills; this
+one works on its own).
 
-Request: $ARGUMENTS
+Invoked as `/humanize` where the agent supports skill commands, otherwise by name ("use the humanize skill").
+The request is the text the user gave with the command or message (what to write); agents that substitute
+`$ARGUMENTS` pass it as: $ARGUMENTS
 
 Priority: (1) code, (2) .docx/.pdf reports, (3) anything else: only remove AI traces.
 
@@ -67,8 +72,8 @@ If it is unclear what to write (code, report, other), ask.
 ### Before handing over
 
 ```bash
-python <this skill>/scripts/check_names.py <new files>
-python <this skill>/scripts/check_comments.py <new files>
+python3 <skill-dir>/scripts/check_names.py <new files>
+python3 <skill-dir>/scripts/check_comments.py <new files>
 ```
 
 Both must exit 0, or every remaining finding must be a `RISK`/`SKIP` you explain. Run the test
@@ -90,7 +95,7 @@ names (`result`, `data`, `temp`): reread the code for those (`references/code-st
 - Writing style, numbering scheme, phrases to avoid: `references/report-style.md`.
 
 Use the docx skill, if available, to build the file; this skill only sets the style.
-Before handing over: `python <this skill>/scripts/check_docx.py <file.docx> --text` must exit 0.
+Before handing over: `python3 <skill-dir>/scripts/check_docx.py <file.docx> --text` must exit 0.
 
 ## Anything else
 
@@ -100,12 +105,14 @@ formatting or layout.
 
 ## Scripts
 
+Scripts live in this skill's folder: run them as `python3 <skill-dir>/scripts/<name>.py` (`python` on
+Windows), where `<skill-dir>` is the folder holding this SKILL.md.
 Exit code 0 when clean, 1 on findings, 2 on usage errors.
 
 ```bash
-python scripts/check_names.py <path...> [--refs] [--clang-arg=-I...]
-python scripts/check_comments.py <path...> [--max-lines 3] [--space auto|yes|no] [--no-docstrings]
-python scripts/check_docx.py <file.docx...> [--all] [--text]
+python3 scripts/check_names.py <path...> [--refs] [--clang-arg=-I...]
+python3 scripts/check_comments.py <path...> [--max-lines 3] [--space auto|yes|no] [--no-docstrings]
+python3 scripts/check_docx.py <file.docx...> [--all] [--text]
 ```
 
 - `check_names.py`: Python via `ast`; C/C++ via clang's JSON AST (needs `clang` on PATH).

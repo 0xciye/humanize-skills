@@ -2,7 +2,7 @@
 
 Distilled from frontend-design (anthropics/skills, Apache-2.0), impeccable craft floor
 (pbakaus/impeccable, Apache-2.0), Web Interface Guidelines (vercel-labs, MIT) and
-review-animations (emilkowalski/skills, MIT). See `../NOTICE.md`.
+review-animations (emilkowalski/skills, MIT). See `NOTICE.md` in the skill folder.
 
 ## Mode of the surface
 
@@ -94,7 +94,8 @@ light or dark chosen by product category instead of the real use scene.
   the next action.
 - Sentence case for headings and buttons, never Title Case.
 - Numerals for counts ("8 deployments"); second person; active voice; each text element does one job.
-- Plain-writing rules for any prose: `../humanize/references/report-style.md` §C3.
+- Plain writing for any prose: cut filler and AI vocabulary, one idea per sentence, active voice,
+  a number instead of an adverb (the `humanize` skill's report-style C3 has the full list).
 
 ## Motion standards
 

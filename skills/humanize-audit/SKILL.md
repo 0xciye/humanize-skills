@@ -1,7 +1,9 @@
 ---
 name: humanize-audit
 description: Audit an entire existing codebase (or an existing .docx/.pdf report) for AI-written traces and fix it so it reads as written by the user - PascalCase function names, short lowercase comments, minimal code, black Times New Roman reports - module by module with behavior checks and separate commits. Use /humanize instead to write something new. Triggers - /humanize-audit, audit codebase, humanize this repo, sửa code AI, audit báo cáo.
-argument-hint: "[path or report file] [audit-only]"
+compatibility: Any agent that reads SKILL.md. Bundled checkers need Python 3; C/C++ name checks need clang.
+metadata:
+  argument-hint: "[path or report file] [audit-only]"
 ---
 
 # /humanize-audit
@@ -9,18 +11,34 @@ argument-hint: "[path or report file] [audit-only]"
 Audit an existing codebase or report, then fix it module by module without changing behavior.
 To write something new, use `/humanize`.
 
-Target: $ARGUMENTS (empty means the current repository). With `audit-only`, stop after step 2.
+Invoked as `/humanize-audit` where the agent supports skill commands, otherwise by name ("use the humanize-audit skill").
+The request is the text the user gave with the command or message (a path or report file; empty means the current repository); agents that substitute
+`$ARGUMENTS` pass it as: $ARGUMENTS
+With `audit-only`, stop after step 2.
 
-## Shared files
+## Files and config
 
-The style rules and checkers live in the sibling skill `humanize` (installed next to this one):
+This skill is self-contained (the shared files are copies of the ones in the `humanize` skill):
 
-- `../humanize/references/code-style.md`: naming (A2), comments (A3), minimal code (A4), AI traces (A5).
-- `../humanize/references/report-style.md`: report layout and writing style.
-- `../humanize/scripts/check_names.py`, `check_comments.py`, `check_docx.py`.
+- `references/code-style.md`: naming (A2), comments (A3), minimal code (A4), AI traces (A5),
+  commits (A6), review lens (A7), comment slop (A8).
+- `references/report-style.md`: report layout and writing style.
+- `references/codebase-workflow.md`: every step in detail.
+- `scripts/check_names.py`, `scripts/check_comments.py`, `scripts/check_docx.py`.
 
-If that folder is missing, say so and stop: this skill does not work without it.
-Config (PascalCase, lowercase comments, `comment_max_lines: 3`...) is the one in `../humanize/SKILL.md`.
+Scripts live in this skill's folder: run them as `python3 <skill-dir>/scripts/<name>.py` (`python` on
+Windows), where `<skill-dir>` is the folder holding this SKILL.md.
+
+Config (the user may override it in the request):
+
+```yaml
+function_case: PascalCase
+comment_case: lowercase
+comment_max_lines: 3
+comment_space_after_marker: auto
+apply_to_docstrings: true
+acronym_style: auto
+```
 
 ## Hard rules
 
