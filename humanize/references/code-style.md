@@ -152,3 +152,46 @@ Order: correct, safe, holds under the expected load, tested, fast, lean.
 
 Sources for A6 and A7: caveman-commit (juliusbrussee/caveman, Apache-2.0) and ponytail-review
 (DietrichGebert/ponytail, MIT), distilled.
+
+## A8. Anti-slop for code (comments, patches, verification)
+
+Distilled from antislop-code and core rules R-33, R-35 (miqdadbadjuber/anti-slop, MIT). A3 still
+decides case and length: lowercase, `comment_max_lines`.
+
+Remove (they add nothing the code does not show):
+
+- **Banners**: repeated `=`/`-`/`*`, ALL CAPS section labels, box-drawn headers.
+- **Restating**: `# validate user` above `def ValidateUser`, `count = 0  # count is 0`.
+- **Narration**: `# step 1:`, `# first…`, `# next…`, `# finally…`, or one comment per trivial line.
+  One comment per logical block at most; none if the block is clear.
+- **Empty labels**: `# main logic`, `# core logic`, `# helper function`, `# entry point`,
+  `# error handling`, `# note: this is important`.
+- **Vague TODOs**: `# todo: improve this`, `# future improvements`, `# add more validation`.
+  Keep a TODO only when it names the task and enough context to act on it.
+- **Signature echo**: `@param price The price.`, `price: the price`, `@returns Total price.`
+- **Decorative emoji**: `# ✅ validation`, `# 🚀 performance`.
+- **End markers**: `} // end if`, `# end of function`.
+- **Over-explained notes**: a paragraph around a one-line fact (issue numbers, version history,
+  "because X, so Y, therefore Z"). Cut to the constraint.
+- **Stiff or loud wording**: "this function is responsible for…", `# MAIN LOGIC`. Write a short
+  note in a developer's voice.
+
+Never remove a comment that explains business intent, an architectural decision, security,
+a performance trade-off, concurrency, a protocol detail, an API contract, a workaround, an edge
+case or assumption, or a license notice. Keep it, but cut it to the fact: value is not length.
+
+```python
+# stripe retries webhooks for up to 3 days; drop duplicates by event id
+```
+
+Code rules from the same source:
+
+- Never add or change a feature through a script that rewrites source or CSS with string
+  replacement (R-33). Edit the source where the feature lives. A comment-only pass changes
+  comments only: no identifiers, imports, formatting or logic.
+- Run or build before calling it done, and check the console or test output (R-35). If it cannot
+  run, say so and say what was checked by reading instead.
+
+`scripts/check_comments.py` flags banners, step labels, narration openers, empty labels, vague
+TODOs, signature echo, emoji, end markers and comments whose words only repeat the next line's
+identifiers. Over-explained and stiff comments still need reading.

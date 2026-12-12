@@ -127,6 +127,21 @@ Script mới:
   bóng đổ lệch cứng, chặn paste, nhấn một chữ trong tiêu đề, `01/02/03`, chuỗi nối bằng `·`, `...`.
   Fixture UI giờ ra 69 phát hiện (33 HIGH, 22 MEDIUM, 14 LOW); `clean.html` vẫn 0.
 
+## 2d. Anti-slop cho code
+
+Rút từ skill antislop-code và các quy tắc R-33, R-35 của anti-slop (MIT) vào `code-style.md` A8.
+- Bỏ: banner, comment lặp lại code, kể từng bước, nhãn rỗng ("main logic"), TODO mơ hồ, docstring
+  chỉ nhắc lại tham số, emoji, comment đánh dấu cuối khối, comment dài dòng, giọng cứng hoặc viết hoa toàn bộ.
+- Giữ: comment về ý định nghiệp vụ, kiến trúc, bảo mật, hiệu năng, giao thức, workaround, trường hợp biên,
+  license; nhưng cắt còn đúng một sự thật.
+- Không sửa tính năng bằng script thay chuỗi trong source (R-33); chạy hoặc build trước khi báo xong (R-35).
+- Quy tắc của bạn thắng chỗ khác nhau: comment viết thường (anti-slop viết hoa chữ đầu câu), tối đa 3 dòng
+  (anti-slop tối đa 2).
+
+`check_comments.py` bắt thêm: narration, empty label, vague todo, end marker, signature echo (JSDoc
+và docstring Python), comment lặp lại identifier của dòng code bên dưới. Trên `comment_slop.ts`: 9/9 mẫu
+xấu, không báo nhầm 4 comment có giá trị. Code đã sửa trong repo demo vẫn 0 lỗi.
+
 ## 3. Chạy thử quy trình B trên fixture Python (`tests/rewrite_demo`)
 
 ```text

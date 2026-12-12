@@ -24,6 +24,18 @@ EMOJI = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200
 EXEMPT = re.compile(r"`[^`]*`|\"[^\"]*\"|'[^']*'|\w+://\S+|\S*[/\\]\S*")
 WORD = re.compile(r"[A-Za-z_][\w.]*")
 BUILTINS = set(dir(builtins))
+# anti-slop comment patterns (code-style a8)
+NARRATION = re.compile(r"^\W*(first|next|then|finally)\s*(,|:|\.\.\.|\u2026|we\b|let's\b)", re.I)
+EMPTY_LABEL = re.compile(r"^\W*((main|core|business) logic|helpers?( functions?)?|entry point|error handling|"
+                         r"(note|important)\s*:\s*(this is important|please read))\W*$", re.I)
+VAGUE_TODO = re.compile(r"^\W*(todo|fixme)\b\W*(improve( this)?|optimi[sz]e( this)?|refactor( this)?|clean ?up|"
+                        r"fix (this|later)|add more \w+|handle errors?)?\W*$|"
+                        r"^\W*(future improvements?|(additional|more) \w+ can be added here)\W*$", re.I)
+END_MARKER = re.compile(r"^\W*end( of)?\s+(if|for|while|loop|function|method|class|switch|try|block|\w+)\W*$", re.I)
+ECHO = re.compile(r"@(param|arg)\s+(\{[^}]*\}\s+)?(\w+)\s+(the\s+)?(\w+)\.?\s*$", re.I)
+PY_ECHO = re.compile(r"^\s*(\w+)\s*(\([^)]*\))?\s*:\s*(the\s+)?(\w+)\.?\s*$", re.I)
+STOP = {"the", "a", "an", "is", "are", "to", "of", "for", "this", "that", "it", "be", "and", "in", "on",
+        "by", "as", "new", "here"}
 
 
 def ListFiles(paths):
@@ -109,11 +121,33 @@ def BadCaps(text, idents):
     return bad
 
 
+def Tokens(code):
+    out = set()
+    for ident in re.findall(r"[A-Za-z_]\w*|\d+", code):
+        out |= {w.lower() for w in re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|\d+", ident)}
+    return out
+
+
+def Restates(text, code):
+    # every content word of the comment already sits in the code it describes
+    words = {w for w in re.findall(r"[a-z]+|\d+", text.lower()) if w not in STOP}
+    return len(words) >= 2 and words <= Tokens(code)
+
+
+def Echoes(text):
+    m = ECHO.search(text)
+    if m and m.group(3).lower() == m.group(5).lower():
+        return True
+    m = PY_ECHO.match(text)
+    return bool(m and m.group(1).lower() == m.group(4).lower())
+
+
 def Blocks(comments):
     # consecutive full-line comments form one block
     blocks = []
     for c in comments:
-        if blocks and c[3] and blocks[-1][-1][3] and c[0] == blocks[-1][-1][0] + 1:
+        prev = blocks[-1][-1] if blocks else None
+        if prev and c[3] and prev[3] and c[1] == prev[1] and c[0] == prev[0] + 1:
             blocks[-1].append(c)
         else:
             blocks.append([c])
@@ -138,6 +172,7 @@ def CheckFile(path, args, spacing):
     src = path.read_text(encoding="utf-8", errors="replace")
     is_py = path.suffix in PY_EXT
     comments, idents = (PyComments if is_py else CComments)(src)
+    lines = src.splitlines()
     found = []
     first_code = next((i for i, t in enumerate(src.splitlines(), 1)
                        if t.strip() and not t.strip().startswith(("#", "//", "/*", "*"))), 10**9)
@@ -158,6 +193,13 @@ def CheckFile(path, args, spacing):
                 found.append((line, "banner", text.strip()[:60]))
             if STEP.search(text):
                 found.append((line, "step label", text.strip()[:60]))
+            elif NARRATION.search(text):
+                found.append((line, "narration", text.strip()[:60]))
+            for pat, rule in ((EMPTY_LABEL, "empty label"), (VAGUE_TODO, "vague todo"), (END_MARKER, "end marker")):
+                if pat.search(text) and len(text.split()) <= 6:
+                    found.append((line, rule, text.strip()[:60]))
+            if Echoes(text):
+                found.append((line, "signature echo", text.strip()[:60]))
             if EMOJI.search(text):
                 found.append((line, "emoji", text.strip()[:60]))
             caps = BadCaps(text, idents)
@@ -169,6 +211,15 @@ def CheckFile(path, args, spacing):
                     want = "a space" if spacing[marker] else "no space"
                     found.append((line, "spacing", f"codebase uses {want} after {marker}"))
         body = [k for k in kept if k[2].strip() and not BANNER.fullmatch(k[2].strip())]
+        # the last line of a block sits right above the code it may only repeat
+        if body and not ECHO.search(body[-1][2]):
+            line, marker, text = body[-1]
+            if block[0][3]:
+                code = next((t for t in lines[line:] if t.strip() and not t.strip().startswith(("#", "//", "/*", "*"))), "")
+            else:
+                code = lines[line - 1].split(marker)[0]
+            if Restates(text, code):
+                found.append((line, "restates the code", text.strip()[:60]))
         if len(body) > args.max_lines:
             found.append((body[0][0], "too long", f"{len(body)} lines > {args.max_lines}"))
 
@@ -182,6 +233,9 @@ def CheckFile(path, args, spacing):
                 found.append((line, "docstring uppercase", ", ".join(caps[:6])))
             if EMOJI.search(doc):
                 found.append((line, "docstring emoji", doc.splitlines()[0][:60]))
+            for t in doc.splitlines():
+                if Echoes(t):
+                    found.append((line, "docstring signature echo", t.strip()[:60]))
     return found, comments
 
 

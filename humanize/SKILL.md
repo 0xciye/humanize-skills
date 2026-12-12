@@ -52,7 +52,9 @@ If it is unclear what to write (code, report, other), ask.
    a linter that flags the naming (disable only that rule).
 4. Comments are lowercase, 1 line (3 at most), and say only *why*. No banners, `# Step 1:`, emoji,
    long block comments, long docstrings on short functions. Deliberate shortcuts:
-   `# shortcut: <limit>, <when to upgrade>`.
+   `# shortcut: <limit>, <when to upgrade>`. Remove comment slop (restating, narration, empty labels,
+   vague TODOs, signature echo, end markers); keep comments on intent, security, workarounds,
+   edge cases (`references/code-style.md` §A8).
 5. Minimal code, following the 7-step ponytail ladder (`references/code-style.md` §A4). Read first,
    be lazy in the solution. Never cut trust-boundary validation, error handling that prevents
    data loss, security, accessibility, or anything the user asked for explicitly.
