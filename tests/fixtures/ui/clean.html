@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kho Hà Nội: tồn kho theo ngày</title>
+  <script src="/app.js" defer></script>
+  <style>
+    /* serif: the client prints these pages, reason in DESIGN.md */
+    body { font-family: Georgia, serif; color: #1f2328; background: #fbfaf7; }
+    .note { color: #5c4a00; background: #fff4c2; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #1f2328; outline-offset: 2px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .row { transition: background-color .15s; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav><a href="#stock">Tồn kho</a> <a href="#late">Đơn trễ</a></nav>
+  </header>
+  <main>
+    <h1>Tồn kho chi nhánh Hà Nội</h1>
+    <img src="/kho.jpg" alt="Kệ hàng khu B" width="1200" height="600" fetchpriority="high">
+    <section id="stock">
+      <h2>Mặt hàng sắp hết</h2>
+      <p class="note">Chưa có dữ liệu hôm nay. Bấm “Đồng bộ” để tải số liệu từ máy quét.</p>
+      <button type="button">Đồng bộ từ máy quét</button>
+    </section>
+    <section id="late">
+      <h2>Đơn giao trễ</h2>
+      <button type="button" aria-label="Lọc đơn trễ"><svg aria-hidden="true" viewBox="0 0 10 10"></svg></button>
+    </section>
+  </main>
+</body>
+</html>

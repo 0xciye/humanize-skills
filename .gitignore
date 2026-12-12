@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# local demo with its own git history
+tests/rewrite_demo/

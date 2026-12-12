@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <script src="https://cdn.example.com/analytics.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #0b0b14; color: #e5e5f0; }
+    .hero { background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%); }
+    .nav, .card, .modal, .sidebar { backdrop-filter: blur(12px); border-radius: 9999px; }
+    .card { box-shadow: 0 0 40px rgba(168, 85, 247, 0.6); }
+    .btn { box-shadow: 0 0 24px #a855f7; border-radius: 9999px; }
+    .badge { box-shadow: 0 0 12px #ec4899; border-radius: 9999px; animation: pulse 2s infinite; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.3em; }
+    .muted { color: #9ca3af; background: #e5e7eb; }
+    button:focus { outline: none; }
+    .cta { transition: all .5s ease-in; transform: scale(0); }
+    .gtext { -webkit-background-clip: text; background-clip: text; }
+    .note { border-left: 4px solid #a855f7; border-radius: 12px; }
+    .brut { box-shadow: 4px 4px 0 #000; }
+    @keyframes pulse { 50% { opacity: .5; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#">Blog</a>
+    <a href="javascript:void(0)">Contact</a>
+  </nav>
+  <section class="hero">
+    <span class="badge eyebrow">✨ AI Powered</span>
+    <h1>The Ultimate <span class="gtext">Platform</span> — Built for Teams 🚀</h1>
+    <p>Seamless, revolutionary workflows that supercharge your productivity.</p>
+    <button class="btn">Get Started →</button>
+    <button class="btn">Learn More →</button>
+    <img src="hero.png" loading="lazy">
+  </section>
+  <section id="features">
+    <h2 class="eyebrow">How it works</h2>
+    <div class="card" onclick="openDemo()">Step 1 ⚡</div>
+    <button class="icon"><svg viewBox="0 0 10 10"></svg></button>
+    <span>01</span><span>02</span><span>03</span>
+    <p>Fast · Secure · Simple</p>
+    <p>Loading...</p>
+    <input name="code" onpaste="event.preventDefault()">
+  </section>
+  <section>
+    <h2>Trusted by</h2>
+    <p>10K+ users, 99.9% uptime, 300% faster than the rest →</p>
+    <p>SOC 2 compliant and enterprise-grade security.</p>
+    <blockquote>"Changed our lives." John Doe, CEO at Acme Inc</blockquote>
+    <iframe src="https://www.youtube.com/embed/x"></iframe>
+  </section>
+  <h1>Ready to start?</h1>
+</body>
+</html>
