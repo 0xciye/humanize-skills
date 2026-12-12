@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 # local demo with its own git history
 tests/rewrite_demo/
+# internal acceptance report, kept local
+BAO_CAO_NGHIEM_THU.md

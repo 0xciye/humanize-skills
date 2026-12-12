@@ -131,7 +131,7 @@ repo has no convention, use Conventional Commits:
   and reverts (always give these a body). Wrap at 72, `-` bullets, issue refs at the end.
 - Never: "This commit…", "I", "we", "now", "currently", restating the file name, emoji,
   AI mentions anywhere in the message.
-- No `Co-Authored-By` or any other AI attribution trailer (user decision, 2026-12-12).
+- No `Co-Authored-By` or any other AI attribution trailer.
 
 ## A7. Reviewing code (audit lens)
 

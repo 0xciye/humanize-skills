@@ -92,7 +92,7 @@ light or dark chosen by product category instead of the real use scene.
   flow: the "Publish" button produces a "Published" toast.
 - Errors name the problem and the fix, without apologizing or being vague. An empty screen invites
   the next action.
-- Sentence case for headings and buttons, never Title Case (user decision, 2026-12-12).
+- Sentence case for headings and buttons, never Title Case.
 - Numerals for counts ("8 deployments"); second person; active voice; each text element does one job.
 - Plain-writing rules for any prose: `../humanize/references/report-style.md` §C3.
 
