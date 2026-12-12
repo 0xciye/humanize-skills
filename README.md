@@ -34,6 +34,12 @@ npx skills add 0xciye/humanize-skills --skill '*' -a claude-code -a codex -a ant
 One skill only: `--skill humanize-ui`. Agent ids for `-a` are listed in the
 [CLI's agent table](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
+Tested on Windows with Node.js 26 and `skills` CLI: `--list` finds all three skills, and the
+command above installs them into `.agents/skills/` (shared by Codex, OpenCode, Antigravity,
+Gemini CLI, GitHub Copilot) with symlinks in `.claude/skills/` for Claude Code. The installed
+scripts give the results in [Fixture results](#fixture-results). On Windows, git may check
+the files out with CRLF line endings; the skills and scripts work either way.
+
 ### Let your agent install it
 
 Paste this into your coding agent:
